@@ -1,0 +1,9 @@
+name: probe-push
+on:
+  push:
+    branches: [main]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "PROBE_PUSH actor=${{ github.actor }} sha=${{ github.sha }}"

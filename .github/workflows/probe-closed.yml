@@ -1,0 +1,11 @@
+name: probe-closed
+on:
+  pull_request:
+    types: [closed]
+jobs:
+  probe:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "PROBE_CLOSED actor=${{ github.actor }} triggering=${{ github.triggering_actor }} merged_by=${{ github.event.pull_request.merged_by.login }} sha=${{ github.sha }} merge_sha=${{ github.event.pull_request.merge_commit_sha }}"
